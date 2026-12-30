@@ -1,6 +1,8 @@
 # What do neural networks dream of?
 
-![Jellyfish, goldfish, a pirate ship and an erupting volcano, all dreamed up from noise](docs/banner.jpg)
+![New Year fireworks behind the London Eye, covered in spirals, eyes and woven lines](docs/london-fireworks.jpg)
+
+*`uv run deepdream photos/london-new-year.jpg mixed3b --steps 5`*
 
 Images dreamed up by image classifiers, CLIP and a robot model, starting from noise, photos or text.
 
@@ -8,6 +10,8 @@ The networks are InceptionV1 (GoogLeNet), CLIP RN50x4, a robust ResNet-50 and Sm
 [uv](https://docs.astral.sh/uv/), and a CUDA GPU is strongly recommended.
 
 `dream` starts from noise and makes one channel fire as strongly as possible:
+
+![Eight patterns: scaly strands, feathers, knitted yarn, colorful fans, dog eyes, bubbles, nets and blooms](docs/patterns.jpg)
 
 ```
 uv run dream mixed4a                 # labelled sheet of the first 16 channels
@@ -38,7 +42,9 @@ uv run dream resnet_classes 724            # pirate ship
 uv run dream resnet_classes 1 107 483 980  # goldfish, jellyfish, castle, volcano
 ```
 
-For a large image with one clear subject, as in the banner, dream small and then enlarge the result:
+![Jellyfish, goldfish, a pirate ship and an erupting volcano, all dreamed up from noise](docs/banner.jpg)
+
+For a large image with one clear subject, as above, dream small and then enlarge the result:
 
 ```
 uv run dream resnet_classes 107 --size 224
@@ -65,11 +71,10 @@ uv run deepdream photos/karlsruhe-palace.jpg --text "a palace made of ice" --ste
 what the robot sees until it does what we want (needs a CUDA GPU, downloads about 1 GB or more on first use):
 
 ```
-cd vla
-uv run robot.py close                     # what makes it close its gripper?
-uv run robot.py close --camera wrist      # change only the wrist camera
-uv run robot.py open --frame holding      # start from a frame where it holds the bowl
-uv run see.py ../photos/karlsruhe-palace.jpg   # redraw a photo from what its vision keeps
+uv run vla close                               # what makes it close its gripper?
+uv run vla close --camera wrist                # change only the wrist camera
+uv run vla open --frame holding                # start from a frame where it holds the bowl
+uv run vla-see photos/karlsruhe-palace.jpg     # redraw a photo from what its vision keeps
 ```
 
 Images are saved to `outputs/`. Self-checks: `uv run tests/test_dream.py`, `uv run tests/test_deepdream.py`,
