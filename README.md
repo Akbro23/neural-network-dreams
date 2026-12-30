@@ -1,8 +1,8 @@
 # What do neural networks dream of?
 
-![New Year fireworks behind the London Eye, covered in spirals, eyes and woven lines](docs/london-fireworks.jpg)
+![New Year fireworks behind the London Eye, with the whole sky turned into colorful feathers](docs/london-fireworks.jpg)
 
-*`uv run deepdream photos/london-new-year.jpg mixed3b --steps 5`*
+*`uv run deepdream photos/london-new-year.jpg mixed4a 5 --steps 4`*
 
 Images dreamed up by image classifiers, CLIP and a robot model, starting from noise, photos or text.
 
