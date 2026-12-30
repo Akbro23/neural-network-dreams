@@ -17,7 +17,7 @@ from torchvision.utils import make_grid
 
 from dreams.dream import from_spectrum, mix_colors, wobble
 
-HERE = Path(__file__).parent
+FRAMES = Path(__file__).parent / "frames"
 CAMERAS = ["observation.images.camera1", "observation.images.camera2"]  # scene, wrist
 # What to change: which of the 7 action values, and in which direction.
 ACTIONS = {"close": (6, 1), "open": (6, -1), "up": (2, 1), "down": (2, -1)}
@@ -28,8 +28,8 @@ class Robot:
         path = snapshot_download("lerobot/smolvla_libero", revision="1611e7bf8e0769ca05e39c7604fdee32a96dd82d")
         self.policy = SmolVLAPolicy.from_pretrained(path).cuda().eval().requires_grad_(False)
         prepare, self.to_real_units = make_pre_post_processors(self.policy.config, pretrained_path=path)
-        scene, wrist = (to_tensor(Image.open(HERE / f"frames/{frame}_{name}.jpg")) for name in ("scene", "wrist"))
-        state = json.loads((HERE / "frames/states.json").read_text())[frame]
+        scene, wrist = (to_tensor(Image.open(FRAMES / f"{frame}_{name}.jpg")) for name in ("scene", "wrist"))
+        state = json.loads((FRAMES / "states.json").read_text())[frame]
         self.batch = prepare({
             "observation.images.image": scene,
             "observation.images.image2": wrist,
@@ -72,7 +72,7 @@ def dream(robot, action, cameras, steps):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog="vla", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("action", choices=ACTIONS)
     parser.add_argument("--frame", choices=["start", "holding"], default="start", help="default: start")
     parser.add_argument("--camera", choices=["both", "scene", "wrist"], default="both", help="which to change")
@@ -90,7 +90,7 @@ def main():
     for name, version in {"original": robot.images, "dreamed": images, "random noise": noisy}.items():
         print(f"{name:>12}: {robot.act(version)[index]:+.2f}")
 
-    path = HERE.parent / "outputs" / f"robot_{args.action}_{args.frame}_{args.camera}.png"
+    path = Path("outputs") / f"robot_{args.action}_{args.frame}_{args.camera}.png"
     path.parent.mkdir(exist_ok=True)
     # Left: what the robot saw. Right: the dream. Top: scene camera. Bottom: wrist camera.
     pairs = torch.stack([robot.images[0], images[0], robot.images[1], images[1]])

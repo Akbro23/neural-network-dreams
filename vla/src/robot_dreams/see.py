@@ -34,7 +34,7 @@ def redraw(describe, photo, steps):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="vla-see", description=__doc__)
     parser.add_argument("photo", type=Path)
     parser.add_argument("--steps", type=int, default=500, help="fewer than about 500 leaves things out")
     parser.add_argument("--seed", type=int, default=0, help="another number gives another drawing")
@@ -56,7 +56,7 @@ def main():
     torch.manual_seed(args.seed)
     image = redraw(lambda x: vision.embed_image(x * 2 - 1).float(), photo, args.steps)
 
-    out = Path(__file__).parents[1] / "outputs" / f"{args.photo.stem}_robot-eyes_seed{args.seed}.png"
+    out = Path("outputs") / f"{args.photo.stem}_robot-eyes_seed{args.seed}.png"
     out.parent.mkdir(exist_ok=True)
     to_pil_image(make_grid(torch.cat([photo, image]), padding=4).cpu()).save(out)
     print(out)

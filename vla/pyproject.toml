@@ -6,6 +6,14 @@ requires-python = ">=3.13"
 # Separate from the main project because LeRobot needs an older PyTorch.
 dependencies = ["dreams", "lerobot[smolvla]==0.7.1"]
 
+[project.scripts]
+robot-act = "robot_dreams.robot:main"
+robot-see = "robot_dreams.see:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
 [tool.uv.sources]
 dreams = { path = "..", editable = true }
 
