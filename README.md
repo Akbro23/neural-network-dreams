@@ -7,7 +7,7 @@
 Images dreamed up by image classifiers, CLIP and a robot model, starting from noise, photos or text.
 
 The networks are InceptionV1 (GoogLeNet), CLIP RN50x4, a robust ResNet-50 and SmolVLA. It needs
-[uv](https://docs.astral.sh/uv/), and a CUDA GPU is strongly recommended.
+[uv](https://docs.astral.sh/uv/), and a GPU is strongly recommended.
 
 `dream` starts from noise and makes one channel fire as strongly as possible:
 
@@ -68,7 +68,7 @@ uv run deepdream photos/karlsruhe-palace.jpg --text "a palace made of ice" --ste
 ```
 
 `vla/` is a separate project that dreams camera images for SmolVLA, a model that steers a robot arm. It changes
-what the robot sees until it does what we want (needs a CUDA GPU, downloads about 1 GB or more on first use):
+what the robot sees until it does what we want (needs a GPU, downloads about 1 GB or more on first use):
 
 ```
 uv run vla close                               # what makes it close its gripper?
