@@ -1,5 +1,7 @@
 # dreams
 
+![Jellyfish, goldfish, a pirate ship and an erupting volcano, all dreamed up from noise](docs/banner.jpg)
+
 Images dreamed up by InceptionV1 (GoogLeNet), CLIP RN50x4 and a robust ResNet-50.
 
 `dream` starts from noise and makes one channel fire as strongly as possible:
@@ -31,6 +33,13 @@ cleanest images (195 MB download on first use). `resnet_classes` dreams what it 
 ```
 uv run dream resnet_classes 724            # pirate ship
 uv run dream resnet_classes 1 107 483 980  # goldfish, jellyfish, castle, volcano
+```
+
+For a large image with one clear subject, as in the banner, dream small and then enlarge the result:
+
+```
+uv run dream resnet_classes 107 --size 224
+uv run deepdream outputs/resnet_classes_107_224.png resnet_classes 107 --size 1024 --steps 6
 ```
 
 `deepdream` starts from a photo and exaggerates what a layer already sees in it:
