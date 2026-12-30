@@ -1,8 +1,11 @@
-# dreams
+# What do neural networks dream of?
 
 ![Jellyfish, goldfish, a pirate ship and an erupting volcano, all dreamed up from noise](docs/banner.jpg)
 
-Images dreamed up by InceptionV1 (GoogLeNet), CLIP RN50x4 and a robust ResNet-50.
+Images dreamed up by image classifiers, CLIP and a robot model, starting from noise, photos or text.
+
+The networks are InceptionV1 (GoogLeNet), CLIP RN50x4, a robust ResNet-50 and SmolVLA. It needs
+[uv](https://docs.astral.sh/uv/), and an NVIDIA GPU is strongly recommended.
 
 `dream` starts from noise and makes one channel fire as strongly as possible:
 
@@ -79,4 +82,8 @@ Photos (dreams made from them are modified versions):
 - [London Eye - New Year 2020 Fireworks](https://commons.wikimedia.org/wiki/File:London_Eye_-_New_Year_2020_Fireworks.jpg)
   by sergejf, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - [Karlsruhe Palace](https://commons.wikimedia.org/wiki/File:20190906_Karlsruhe_Palace_02.jpg)
-  by Flocci Nivis, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+  by Flocci Nivis, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), resized
+
+## License
+
+The code is under the [MIT license](LICENSE). The photos and robot frames keep their own licenses, listed above.
