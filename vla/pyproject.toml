@@ -1,0 +1,15 @@
+[project]
+name = "robot-dreams"
+version = "0.1.0"
+description = "Camera images dreamed up to make the SmolVLA robot model act a certain way"
+requires-python = ">=3.13"
+# Separate from the main project because LeRobot needs an older PyTorch.
+dependencies = ["dreams", "lerobot[smolvla]==0.7.1"]
+
+[tool.uv.sources]
+dreams = { path = "..", editable = true }
+
+[tool.uv]
+# LeRobot needs older versions than dreams asks for. Only dreams.dream is used here, which works with
+# them; dreams.clip's text half does not.
+override-dependencies = ["torch>=2.15,<2.16", "tokenizers>=0.23.1,<0.24"]
